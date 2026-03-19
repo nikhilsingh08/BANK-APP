@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyBank Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app">
+    <h2>MyBank Pro</h2>
+
+    <div class="balance" id="balance">₹0</div>
+
+    <input type="number" id="amount" placeholder="Enter amount">
+
+    <div class="btn-row">
+      <button class="deposit" onclick="deposit()">Deposit</button>
+      <button class="withdraw" onclick="withdraw()">Withdraw</button>
+      <button class="reset" onclick="resetAccount()">Reset</button>
+    </div>
+
+    <select id="filter" onchange="updateUI()">
+      <option value="all">All Transactions</option>
+      <option value="deposit">Deposits</option>
+      <option value="withdraw">Withdrawals</option>
+    </select>
+
+    <button class="download" onclick="downloadCSV()">⬇ Download History</button>
+
+    <div class="msg" id="msg"></div>
+
+    <div class="history" id="history"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

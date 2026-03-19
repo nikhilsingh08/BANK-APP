@@ -1,0 +1,166 @@
+/* ===========================
+   MyBank Pro — Stylesheet
+   =========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --bg:        #0f172a;
+  --card:      #1e293b;
+  --border:    #334155;
+  --text:      #f1f5f9;
+  --muted:     #94a3b8;
+  --green:     #22c55e;
+  --red:       #ef4444;
+  --blue:      #3b82f6;
+  --gray:      #64748b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ── Card ── */
+.app {
+  width: 360px;
+  background: var(--card);
+  padding: 24px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+h2 {
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+
+/* ── Balance ── */
+.balance {
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 10px 0 20px;
+  color: var(--text);
+}
+
+/* ── Input ── */
+input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="number"]:focus {
+  border-color: var(--blue);
+}
+
+/* ── Button row ── */
+.btn-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.btn-row button {
+  flex: 1;
+}
+
+button {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  color: white;
+}
+
+button:hover  { opacity: 0.88; }
+button:active { transform: scale(0.97); }
+
+.deposit  { background: var(--green); }
+.withdraw { background: var(--red); }
+.reset    { background: var(--gray); }
+.download {
+  width: 100%;
+  background: var(--blue);
+  margin-top: 4px;
+}
+
+/* ── Select ── */
+select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  margin-bottom: 8px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* ── Message ── */
+.msg {
+  text-align: center;
+  height: 20px;
+  font-size: 13px;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* ── History ── */
+.history {
+  margin-top: 14px;
+  max-height: 160px;
+  overflow-y: auto;
+  font-size: 13px;
+  color: var(--muted);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.history div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding: 7px 2px;
+}
+
+.history div .tx-type  { font-weight: 600; }
+.history div .tx-amt   { font-family: 'Space Mono', monospace; color: var(--text); }
+.history div .tx-time  { font-size: 11px; color: var(--gray); }
+
+.tx-type.deposit  { color: var(--green); }
+.tx-type.withdraw { color: var(--red); }
